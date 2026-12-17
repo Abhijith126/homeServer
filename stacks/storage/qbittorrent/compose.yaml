@@ -37,6 +37,9 @@ services:
       # so this stack works with either OpenVPN or WireGuard providers unchanged.
       FIREWALL_OUTBOUND_SUBNETS: ${LAN_NETWORK}
       TZ: ${TZ}
+      UPDATER_PERIOD: ${UPDATER_PERIOD:-480h}
+    volumes:
+      - ${DOCKER_DATA}/gluetun:/gluetun # persist VPN server database
     ports:
       - "${QBIT_PORT}:8080"          # qBittorrent WebUI (served via gluetun)
       - "6881:6881"                  # torrent TCP
