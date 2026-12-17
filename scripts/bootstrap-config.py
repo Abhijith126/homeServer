@@ -133,7 +133,7 @@ def configure(node="", root=ROOT, schedule=None, update_time=None):
     env = read_env(root / ".env.example")
     env.update(read_env(root / ".env"))
     # Reuse credentials from standalone stacks when adopting an existing node.
-    vpn_keys = {"VPN_TYPE", "VPN_SERVICE_PROVIDER", "SERVER_COUNTRIES",
+    vpn_keys = {"VPN_TYPE", "VPN_SERVICE_PROVIDER", "SERVER_COUNTRIES", "OPENVPN_PROTOCOL",
                 "WIREGUARD_PRIVATE_KEY", "WIREGUARD_ADDRESSES"}
     for example in sorted((root / "stacks" / node).glob("*/.env.example")):
         saved = read_env(example.parent / ".env")
@@ -208,7 +208,7 @@ def configure(node="", root=ROOT, schedule=None, update_time=None):
             env["WIREGUARD_ADDRESSES"] = ask("WireGuard interface address", env.get("WIREGUARD_ADDRESSES", ""))
             env["OPENVPN_USER"] = ""
             env["OPENVPN_PASSWORD"] = ""
-        env["SERVER_COUNTRIES"] = ask("VPN country", env.get("SERVER_COUNTRIES", "Netherlands"))
+        env["SERVER_COUNTRIES"] = ask("VPN country", env.get("SERVER_COUNTRIES", "Netherlands,Germany,Belgium"))
     if node == "docker":
         domain_default = env.get("DOMAIN", "home.arpa")
         if domain_default == "home.example.com":
