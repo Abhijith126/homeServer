@@ -20,7 +20,7 @@ x-common: &common
 services:
   lidarr:
     <<: *common
-    image: lscr.io/linuxserver/lidarr:3.1.6.5079-ls48@sha256:a91ef0642c15c9bd7c4260fee98fa99972c61601e37c8a96411d6a9cf0e9ad40
+    image: lscr.io/linuxserver/lidarr:3.1.6.5079-ls53@sha256:840da67c4cb3994238e3d05002851a0ff8f311eb0a37e622720b1e909ee987c9
     container_name: lidarr
     env_file:
       - path: .env

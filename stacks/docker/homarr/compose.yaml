@@ -21,7 +21,7 @@ x-common: &common
 services:
   homarr:
     <<: *common
-    image: ghcr.io/homarr-labs/homarr:v2.13.1@sha256:7b3ab85bad2656be6c940b9d26117254edb6d998aeb5b66dfdc795f2e737802a
+    image: ghcr.io/homarr-labs/homarr:v2.17.1@sha256:b0b3ce2b5c025331b78c899938eefc56e073bfe973cb387a0d44957cf60ef33a
     container_name: homarr
     env_file:
       - path: .env
